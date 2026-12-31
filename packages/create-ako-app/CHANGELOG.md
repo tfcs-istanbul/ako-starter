@@ -1,5 +1,11 @@
 # create-ako-app
 
+## 0.3.5
+
+### Patch Changes
+
+- 136780a: E2E: backoffice giriş testi, sayfa hydrate olurken form alanları sıfırlandığında rastgele kırılmıyor.
+
 ## 0.3.4
 
 ### Patch Changes
