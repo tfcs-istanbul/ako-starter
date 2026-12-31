@@ -21,7 +21,7 @@
     "@ako/tsconfig": "workspace:*",
     "@tanstack/react-query": "^5.104.4",
     "@types/react": "^19.3.0",
-    "orval": "^8.43.0",
+    "orval": "^8.57.0",
     "react": "^19.3.1",
     "vitest": "^5.0.5",
     "zod": "^4.6.7"

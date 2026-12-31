@@ -6,6 +6,6 @@
  */
 
 export type LoginParams = {
-useCookies?: boolean;
-useSessionCookies?: boolean;
+  useCookies?: boolean;
+  useSessionCookies?: boolean;
 };

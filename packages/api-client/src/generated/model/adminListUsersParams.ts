@@ -6,7 +6,7 @@
  */
 
 export type AdminListUsersParams = {
-page?: number;
-pageSize?: number;
-search?: string;
+  page?: number;
+  pageSize?: number;
+  search?: string;
 };

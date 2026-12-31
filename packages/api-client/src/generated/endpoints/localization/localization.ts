@@ -28,10 +28,6 @@ import type {
 import { apiFetch } from '@ako/api-client/client';
 import type { ErrorType } from '@ako/api-client/client';
 
-type AwaitedInput<T> = PromiseLike<T> | T;
-
-      type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
-
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
@@ -76,9 +72,10 @@ export const getLanguages = async ( options?: Parameters<typeof apiFetch>[1]): P
 
 
 export const getGetLanguagesQueryKey = () => {
-    return [
+    const queryKey = [
     `/localization/languages`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getLanguages>>, ErrorType<unknown>>;
     }
 
 
@@ -97,7 +94,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLanguages>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLanguages>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> }
 }
 
 export type GetLanguagesQueryResult = NonNullable<Awaited<ReturnType<typeof getLanguages>>>
@@ -113,7 +110,7 @@ export function useGetLanguages<TData = Awaited<ReturnType<typeof getLanguages>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> }
 export function useGetLanguages<TData = Awaited<ReturnType<typeof getLanguages>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLanguages>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -123,20 +120,19 @@ export function useGetLanguages<TData = Awaited<ReturnType<typeof getLanguages>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> }
 export function useGetLanguages<TData = Awaited<ReturnType<typeof getLanguages>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLanguages>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> }
 export function useGetLanguages<TData = Awaited<ReturnType<typeof getLanguages>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLanguages>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> } {
 
   const queryOptions = getGetLanguagesQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLanguages>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -173,9 +169,10 @@ export const getDictionary = async (culture: string,
 
 export const getGetDictionaryQueryKey = (culture: string,
     namespace: string,) => {
-    return [
+    const queryKey = [
     `/localization/${culture}/${namespace}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getDictionary>>, ErrorType<void | ProblemDetails>>;
     }
 
 
@@ -195,7 +192,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: culture !== null && culture !== undefined && namespace !== null && namespace !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDictionary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: culture !== null && culture !== undefined && namespace !== null && namespace !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDictionary>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> }
 }
 
 export type GetDictionaryQueryResult = NonNullable<Awaited<ReturnType<typeof getDictionary>>>
@@ -212,7 +209,7 @@ export function useGetDictionary<TData = Awaited<ReturnType<typeof getDictionary
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> }
 export function useGetDictionary<TData = Awaited<ReturnType<typeof getDictionary>>, TError = ErrorType<void | ProblemDetails>>(
  culture: string,
     namespace: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDictionary>>, TError, TData>> & Pick<
@@ -223,22 +220,21 @@ export function useGetDictionary<TData = Awaited<ReturnType<typeof getDictionary
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> }
 export function useGetDictionary<TData = Awaited<ReturnType<typeof getDictionary>>, TError = ErrorType<void | ProblemDetails>>(
  culture: string,
     namespace: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDictionary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> }
 export function useGetDictionary<TData = Awaited<ReturnType<typeof getDictionary>>, TError = ErrorType<void | ProblemDetails>>(
  culture: string,
     namespace: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDictionary>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> } {
 
   const queryOptions = getGetDictionaryQueryOptions(culture,namespace,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDictionary>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

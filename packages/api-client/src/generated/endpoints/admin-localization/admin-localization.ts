@@ -38,13 +38,29 @@ import type {
 import { apiFetch } from '@ako/api-client/client';
 import type { ErrorType , BodyType } from '@ako/api-client/client';
 
-type AwaitedInput<T> = PromiseLike<T> | T;
-
-      type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
-
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -93,9 +109,10 @@ export const adminListTranslations = async (params: AdminListTranslationsParams,
 
 
 export const getAdminListTranslationsQueryKey = (params?: AdminListTranslationsParams,) => {
-    return [
+    const queryKey = [
     `/admin/localization/translations`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof adminListTranslations>>, ErrorType<HttpValidationProblemDetails | void>>;
     }
 
 
@@ -114,7 +131,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminListTranslations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminListTranslations>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> }
 }
 
 export type AdminListTranslationsQueryResult = NonNullable<Awaited<ReturnType<typeof adminListTranslations>>>
@@ -130,7 +147,7 @@ export function useAdminListTranslations<TData = Awaited<ReturnType<typeof admin
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> }
 export function useAdminListTranslations<TData = Awaited<ReturnType<typeof adminListTranslations>>, TError = ErrorType<HttpValidationProblemDetails | void>>(
  params: AdminListTranslationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListTranslations>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -140,20 +157,19 @@ export function useAdminListTranslations<TData = Awaited<ReturnType<typeof admin
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> }
 export function useAdminListTranslations<TData = Awaited<ReturnType<typeof adminListTranslations>>, TError = ErrorType<HttpValidationProblemDetails | void>>(
  params: AdminListTranslationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListTranslations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> }
 export function useAdminListTranslations<TData = Awaited<ReturnType<typeof adminListTranslations>>, TError = ErrorType<HttpValidationProblemDetails | void>>(
  params: AdminListTranslationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListTranslations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> } {
 
   const queryOptions = getAdminListTranslationsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListTranslations>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -173,25 +189,11 @@ export const getAdminSetTranslationUrl = () => {
 
 export const adminSetTranslation = async (setTranslationRequest: SetTranslationRequest, options?: Parameters<typeof apiFetch>[1]): Promise<TranslationEntryResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<TranslationEntryResponse>(getAdminSetTranslationUrl(),
+  return apiFetch<TranslationEntryResponse>(getAdminSetTranslationUrl(),
   {
     ...options,
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(setTranslationRequest)
   }
 );}
@@ -268,9 +270,10 @@ export const adminListLanguages = async ( options?: Parameters<typeof apiFetch>[
 
 
 export const getAdminListLanguagesQueryKey = () => {
-    return [
+    const queryKey = [
     `/admin/localization/languages`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof adminListLanguages>>, ErrorType<void>>;
     }
 
 
@@ -289,7 +292,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminListLanguages>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminListLanguages>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> }
 }
 
 export type AdminListLanguagesQueryResult = NonNullable<Awaited<ReturnType<typeof adminListLanguages>>>
@@ -305,7 +308,7 @@ export function useAdminListLanguages<TData = Awaited<ReturnType<typeof adminLis
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> }
 export function useAdminListLanguages<TData = Awaited<ReturnType<typeof adminListLanguages>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListLanguages>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -315,20 +318,19 @@ export function useAdminListLanguages<TData = Awaited<ReturnType<typeof adminLis
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> }
 export function useAdminListLanguages<TData = Awaited<ReturnType<typeof adminListLanguages>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListLanguages>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> }
 export function useAdminListLanguages<TData = Awaited<ReturnType<typeof adminListLanguages>>, TError = ErrorType<void>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminListLanguages>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> } {
 
   const queryOptions = getAdminListLanguagesQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminListLanguages>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -348,25 +350,11 @@ export const getAdminCreateLanguageUrl = () => {
 
 export const adminCreateLanguage = async (createLanguageRequest: CreateLanguageRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LanguageResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<LanguageResponse>(getAdminCreateLanguageUrl(),
+  return apiFetch<LanguageResponse>(getAdminCreateLanguageUrl(),
   {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(createLanguageRequest)
   }
 );}
@@ -430,25 +418,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 export const adminUpdateLanguage = async (code: string,
     updateLanguageRequest: UpdateLanguageRequest, options?: Parameters<typeof apiFetch>[1]): Promise<LanguageResponse> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<LanguageResponse>(getAdminUpdateLanguageUrl(code),
+  return apiFetch<LanguageResponse>(getAdminUpdateLanguageUrl(code),
   {
     ...options,
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateLanguageRequest)
   }
 );}
@@ -595,9 +569,10 @@ export const adminExportTranslations = async (namespace: string,
 
 export const getAdminExportTranslationsQueryKey = (namespace: string,
     culture: string,) => {
-    return [
+    const queryKey = [
     `/admin/localization/export/${namespace}/${culture}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof adminExportTranslations>>, ErrorType<void | ProblemDetails>>;
     }
 
 
@@ -617,7 +592,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: namespace !== null && namespace !== undefined && culture !== null && culture !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminExportTranslations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: namespace !== null && namespace !== undefined && culture !== null && culture !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof adminExportTranslations>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> }
 }
 
 export type AdminExportTranslationsQueryResult = NonNullable<Awaited<ReturnType<typeof adminExportTranslations>>>
@@ -634,7 +609,7 @@ export function useAdminExportTranslations<TData = Awaited<ReturnType<typeof adm
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> }
 export function useAdminExportTranslations<TData = Awaited<ReturnType<typeof adminExportTranslations>>, TError = ErrorType<void | ProblemDetails>>(
  namespace: string,
     culture: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminExportTranslations>>, TError, TData>> & Pick<
@@ -645,22 +620,21 @@ export function useAdminExportTranslations<TData = Awaited<ReturnType<typeof adm
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> }
 export function useAdminExportTranslations<TData = Awaited<ReturnType<typeof adminExportTranslations>>, TError = ErrorType<void | ProblemDetails>>(
  namespace: string,
     culture: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminExportTranslations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> }
 export function useAdminExportTranslations<TData = Awaited<ReturnType<typeof adminExportTranslations>>, TError = ErrorType<void | ProblemDetails>>(
  namespace: string,
     culture: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof adminExportTranslations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> } {
 
   const queryOptions = getAdminExportTranslationsQueryOptions(namespace,culture,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminExportTranslations>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
