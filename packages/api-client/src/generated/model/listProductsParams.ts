@@ -7,8 +7,8 @@
 import type { ProductCategory } from './productCategory';
 
 export type ListProductsParams = {
-page?: number;
-pageSize?: number;
-search?: string;
-category?: ProductCategory;
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  category?: ProductCategory;
 };

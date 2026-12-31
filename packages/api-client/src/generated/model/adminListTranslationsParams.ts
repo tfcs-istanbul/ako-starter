@@ -6,9 +6,9 @@
  */
 
 export type AdminListTranslationsParams = {
-namespace: string;
-search?: string;
-onlyMissing?: boolean;
-page?: number;
-pageSize?: number;
+  namespace: string;
+  search?: string;
+  onlyMissing?: boolean;
+  page?: number;
+  pageSize?: number;
 };
