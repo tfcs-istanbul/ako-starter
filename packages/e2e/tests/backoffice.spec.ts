@@ -1,21 +1,21 @@
 import { expect, test } from '@playwright/test';
 
 test('admin girer ve ürün ekler', async ({ page }) => {
+  test.setTimeout(60_000);
   const sku = `E2E-${Date.now()}`;
   const name = `E2E Kahve ${sku}`;
 
   await page.goto('/login');
-  // SSR sayfası hydrate olmadan doldurulursa React alanı sıfırlar; değer kalıcı olana dek tekrar dene.
-  const email = page.getByLabel('E-posta');
-  const password = page.getByRole('textbox', { name: 'Şifre' });
+  // SSR sayfası hydrate olurken React alanları sıfırlar, gönderim boş alanla kalır: giriş sayfasından çıkana dek yinele.
   await expect(async () => {
-    await email.fill('admin@ako.local');
-    await password.fill('Admin123!');
-    await expect(email).toHaveValue('admin@ako.local', { timeout: 500 });
-  }).toPass();
-  await page.getByRole('button', { name: 'Giriş yap' }).click();
+    if (new URL(page.url()).pathname === '/login') {
+      await page.getByLabel('E-posta').fill('admin@ako.local', { timeout: 1_000 });
+      await page.getByRole('textbox', { name: 'Şifre' }).fill('Admin123!', { timeout: 1_000 });
+      await page.getByRole('button', { name: 'Giriş yap' }).click({ timeout: 1_000 });
+    }
+    await expect(page).not.toHaveURL(/\/login/, { timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
 
-  await expect(page).not.toHaveURL(/\/login/);
   await page.goto('/products');
   await page.getByRole('button', { name: 'Yeni ürün' }).click();
   const dialog = page.getByRole('dialog');
