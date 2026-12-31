@@ -234,14 +234,14 @@ importers:
         specifier: 5.9.2
         version: 5.9.2(@sinclair/typebox@0.27.12)(ajv@8.20.0)(react-hook-form@7.90.0(@types/react@19.2.18)(react@19.2.3))(valibot@1.5.0(typescript@6.0.3))(zod@4.6.7)
       '@mari-ui/core':
-        specifier: ^0.6.4
-        version: 0.6.4(react@19.2.3)
+        specifier: ^0.6.5
+        version: 0.6.5(react@19.2.3)
       '@mari-ui/native':
-        specifier: ^0.6.4
-        version: 0.6.4(react-native-svg@15.15.4(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
+        specifier: ^0.6.5
+        version: 0.6.5(react-native-svg@15.15.4(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
       '@mari-ui/tokens':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^0.6.5
+        version: 0.6.5
       '@react-native-google-signin/google-signin':
         specifier: ^16.1.5
         version: 16.1.5(expo@57.0.34)(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
@@ -313,8 +313,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@mari-ui/cli':
-        specifier: 0.6.4
-        version: 0.6.4
+        specifier: 0.6.5
+        version: 0.6.5
       '@types/react':
         specifier: ~19.2.4
         version: 19.2.18
@@ -340,14 +340,14 @@ importers:
         specifier: ^5.9.2
         version: 5.9.2(@sinclair/typebox@0.27.12)(ajv@8.20.0)(react-hook-form@7.90.0(@types/react@19.3.0)(react@19.3.1))(valibot@1.5.0(typescript@7.0.2))(zod@4.6.7)
       '@mari-ui/components':
-        specifier: ^0.6.4
-        version: 0.6.4(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.6.5
+        version: 0.6.5(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mari-ui/core':
-        specifier: ^0.6.4
-        version: 0.6.4(react@19.3.1)
+        specifier: ^0.6.5
+        version: 0.6.5(react@19.3.1)
       '@mari-ui/tokens':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^0.6.5
+        version: 0.6.5
       '@react-router/node':
         specifier: ^8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.0.2)
@@ -389,8 +389,8 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/tsconfig
       '@mari-ui/cli':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^0.6.5
+        version: 0.6.5
       '@react-router/dev':
         specifier: ^8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.6(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -440,14 +440,14 @@ importers:
         specifier: ^5.9.2
         version: 5.9.2(@sinclair/typebox@0.27.12)(ajv@8.20.0)(react-hook-form@7.90.0(@types/react@19.3.0)(react@19.3.1))(valibot@1.5.0(typescript@7.0.2))(zod@4.6.7)
       '@mari-ui/components':
-        specifier: ^0.6.4
-        version: 0.6.4(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.6.5
+        version: 0.6.5(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mari-ui/core':
-        specifier: ^0.6.4
-        version: 0.6.4(react@19.3.1)
+        specifier: ^0.6.5
+        version: 0.6.5(react@19.3.1)
       '@mari-ui/tokens':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^0.6.5
+        version: 0.6.5
       '@react-router/node':
         specifier: ^8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.0.2)
@@ -489,8 +489,8 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/tsconfig
       '@mari-ui/cli':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^0.6.5
+        version: 0.6.5
       '@react-router/dev':
         specifier: ^8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.6(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1640,12 +1640,12 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mari-ui/cli@0.6.4':
-    resolution: {integrity: sha512-z8HIhTj/R7P+lw24HRmrO8njGCYxDBdHDoZ0W0KKykcukH2GHBiDpdMInEnQoLml3oDSPw6AslxL/MaPkGXfQA==}
+  '@mari-ui/cli@0.6.5':
+    resolution: {integrity: sha512-K7XDGRTBxyTE9mh+lE4ul2wXQTVTTFaPNLu4zIitixK4RZh9YmL3Qi/XTGcCbtACDch5s2Ii9jrjDgSlEVDU6A==}
     hasBin: true
 
-  '@mari-ui/components@0.6.4':
-    resolution: {integrity: sha512-bVvxLerzWQaAIsupsP5xqIsayHrWwo8sZ9u/B6l3TnYtKlgUWDriYcEhyBDyImbITGXDgaFsXgpZ5bZCte6nFQ==}
+  '@mari-ui/components@0.6.5':
+    resolution: {integrity: sha512-7nU+RAJfmPasoodCPHZML42d4LHZmyO2+TLAlT2oSAVKjgzoripRtcBuqY1Ro6LiracwxPFuUHKaKJqj0FzBsQ==}
     peerDependencies:
       embla-carousel-autoplay: ^8.0.0
       embla-carousel-react: ^8.0.0
@@ -1657,20 +1657,20 @@ packages:
       embla-carousel-react:
         optional: true
 
-  '@mari-ui/core@0.6.4':
-    resolution: {integrity: sha512-PWl1+stVm15UsDd3FO47uKfZrb9E6fSvTNLyqmpQA18yPSOtcpJckVmlUBgTh6HRlVwjOiY8swoGEhPuO3bryg==}
+  '@mari-ui/core@0.6.5':
+    resolution: {integrity: sha512-ShNuvGSOTaH/HqHLUZemYhtixc6yocYAQzOSLY8/bp56YUdMxPMlFPHpQFsPGOAwkYmfod7U8FCLyXeq7TNgzQ==}
     peerDependencies:
       react: '>=18'
 
-  '@mari-ui/native@0.6.4':
-    resolution: {integrity: sha512-+LtTMX2+m25rEKD1ZH2HFQja8J1+LLPZn1hEirllDMqwgo6xXGLbRSr9aF2F+goXo8H1w9gE/ghrXVvtXWEuxA==}
+  '@mari-ui/native@0.6.5':
+    resolution: {integrity: sha512-TYpvbO6twDiAZTckKTkczF7O4pdiHCPVL3OA7IsDQxe0YpRaU2K/DBHa/0O7Otz8zQdHmnnJlT7fSulYVbb+3w==}
     peerDependencies:
       react: '>=18.2.0'
       react-native: '>=0.76.0'
       react-native-svg: '>=15.0.0'
 
-  '@mari-ui/tokens@0.6.4':
-    resolution: {integrity: sha512-GMlGtfJvrwl+1t4wmzkfHkqvbC5Vl3p8zz4A3GbWOYjZg4HJLolv1YufPrGMVkeIRzYOtKuzBY5vywBXe9/fmQ==}
+  '@mari-ui/tokens@0.6.5':
+    resolution: {integrity: sha512-VA7XiCxiWdAW+G/+ssBGoldj4vwT2cAtiYmqp5A5q6oRbqvnme1fKqx7uyFJ5VAZjcZEggpsAY8sbAXpGHa6Jw==}
 
   '@napi-rs/wasm-runtime@1.2.5':
     resolution: {integrity: sha512-HshSvXzmBxNzqejd3k/KemgQ3hdREUYFRRrgxOZ+gPljDIsO2SDZrVZMd4Z/HsxudQbE62OVyVFE8z9BCurfjA==}
@@ -7375,15 +7375,15 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mari-ui/cli@0.6.4':
+  '@mari-ui/cli@0.6.5':
     dependencies:
       '@clack/prompts': 1.8.1
-      '@mari-ui/tokens': 0.6.4
+      '@mari-ui/tokens': 0.6.5
 
-  '@mari-ui/components@0.6.4(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mari-ui/components@0.6.5(@types/react@19.3.0)(embla-carousel-autoplay@8.6.0(embla-carousel@8.6.0))(embla-carousel-react@8.6.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mari-ui/core': 0.6.4(react@19.3.1)
-      '@mari-ui/tokens': 0.6.4
+      '@mari-ui/core': 0.6.5(react@19.3.1)
+      '@mari-ui/tokens': 0.6.5
       '@react-input/mask': 2.0.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react: 0.511.0(react@19.3.1)
       qrcode-generator: 1.5.2
@@ -7395,30 +7395,30 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@mari-ui/core@0.6.4(react@19.2.3)':
+  '@mari-ui/core@0.6.5(react@19.2.3)':
     dependencies:
-      '@mari-ui/tokens': 0.6.4
+      '@mari-ui/tokens': 0.6.5
       clsx: 2.1.1
       react: 19.2.3
       tailwind-merge: 3.7.0
 
-  '@mari-ui/core@0.6.4(react@19.3.1)':
+  '@mari-ui/core@0.6.5(react@19.3.1)':
     dependencies:
-      '@mari-ui/tokens': 0.6.4
+      '@mari-ui/tokens': 0.6.5
       clsx: 2.1.1
       react: 19.3.1
       tailwind-merge: 3.7.0
 
-  '@mari-ui/native@0.6.4(react-native-svg@15.15.4(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)':
+  '@mari-ui/native@0.6.5(react-native-svg@15.15.4(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)':
     dependencies:
-      '@mari-ui/core': 0.6.4(react@19.2.3)
-      '@mari-ui/tokens': 0.6.4
+      '@mari-ui/core': 0.6.5(react@19.2.3)
+      '@mari-ui/tokens': 0.6.5
       qrcode-generator: 1.5.2
       react: 19.2.3
       react-native: 0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1)
       react-native-svg: 15.15.4(react-native@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
 
-  '@mari-ui/tokens@0.6.4': {}
+  '@mari-ui/tokens@0.6.5': {}
 
   '@napi-rs/wasm-runtime@1.2.5(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
